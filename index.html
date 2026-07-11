@@ -79,15 +79,15 @@ let patientNames = [];
             alert("Invalid email");
             return;
         }
-        if(!email.endsWith("@gmail.com") || !emails.includes("@")){
+        if(!email.endsWith("@gmail.com") ){
         alert("Email must contain @ or @gmail.com")
         return;
-        }
            for(let i = 0 ; i < patientEmails.length; i++){
             if(patientEmails[i] === email){
                 alert("Email already exist");
                 return;
             }
+        }
         }
         let password = prompt("Create a password")
         if( password === null ){
@@ -197,7 +197,7 @@ if(choice === 1){
             alert("Invalid email");
             return;
         }
-        if(!email.endsWith("@gmail.com") || !email.includes("@")){
+        if(!email.endsWith("@gmail.com")){
             alert("Email must contain @ or @gmail.com");
             return;
         }
@@ -353,7 +353,7 @@ function doctorLogin(){
     alert("Invalid email ");
     return;
     }
-    if(!email.endsWith("@gmail.com") || !email.includes("@")){
+    if(!email.endsWith("@gmail.com")){
         alert("Email must contain @ or @gmail.com");
         return;
     }
@@ -520,72 +520,6 @@ function doctorMenu(){
     </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     </script>
 </body>
 </html>
