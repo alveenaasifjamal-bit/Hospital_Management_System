@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+  let doctorNames = [
+    "Dr Aleeza" , 
+    "Dr Aliya" , 
+    "Dr Alveena"
+  ];
+  
+  let doctorDepartments = [
+    "Cardiology" , 
+    "Dermatology", 
+    "Neurology"
+  ];
+
+  let doctorEmails = [
+    "aleeza@gmail.com" , 
+    "aliya@gmail.com" , 
+    "alveena@gmail.com"
+  ]
+   
+
+  let doctorPasswords = [
+    "111" , 
+    "222" , 
+    "333"
+  ]
+
+let currentDoctorIndex = -1
+
+let patientNames = [];
+        let patientAges = [];
+        let patientGenders = [];
+        let patientPhones = [];
+        let patientEmails = [];
+        let patientBloodGroups = [];
+        let patientPassword = []
+
+
+        let appointmentDepartment =[];
+        let appointmentDoctor = [];
+        let appointmentDate = [];
+        let appointmentTime = [];
+        let appointmentProblem = [];
+        let appointmentPatientIndex = [];
+        let appointmentStatus = [];
+        
+        let currentPatientIndex = -1;
+    function patientRegistration(){
+        let name = prompt("Enter your name")
+        if( name === null){
+            alert("Invalid name")
+            return;
+        }
+        name = name.trim();
+        if(name === ""){
+            alert("Invalid name");
+            return;
+        }
+        let age = +prompt("Enter your Age");
+        if(age <= 0 ||  isNaN(age)){
+            alert("Invalid age")
+            return;
+        }
+        let email = prompt("Enter your email");
+        if(email === null )
+        {
+            alert("Invalid email")
+            return;
+        }
+        email = email.trim();
+        if(email === ""){
+            alert("Invalid email");
+            return;
+        }
+        if(!email.endsWith("@gmail.com") || !emails.includes("@")){
+        alert("Email must contain @ or @gmail.com")
+        return;
+        }
+           for(let i = 0 ; i < patientEmails.length; i++){
+            if(patientEmails[i] === email){
+                alert("Email already exist");
+                return;
+            }
+        }
+        let password = prompt("Create a password")
+        if( password === null ){
+            alert("Invalid password")
+            return;
+        }
+        password = password.trim();
+        if(password === ""){
+            alert("Invalid password");
+            return;
+        }
+        if(password.length < 3){
+            alert("password must be atleast of 3 characters long");
+            return;
+        }
+    
+        let gender = prompt("enter your gender (Male/female)");
+        if( gender === null){
+            alert("Please enter a valid gender");
+            return;
+        }
+        gender = gender.trim();
+        if(gender === ""){
+            alert("Invalid gender");
+            return;
+        }
+        gender = gender.toLowerCase();
+        if(gender !== "male" && gender !== "female"){
+            alert("please enter either Male or female");
+            return;
+        }
+        let phone = prompt("enter your phone numer")
+        if( phone === null ){
+            alert("Invalid phone number");
+            return;
+        }
+        phone = phone.trim();
+        if(phone === ""){
+            alert("Invalid phone number")
+            return;
+        }
+        if(isNaN(phone)){
+            alert("phone number should contain only digits");
+            return;
+        }
+        if(phone.length !== 11){
+            alert("phone number should must be exactly of 11 digits");
+            return;
+        }
+        if(!phone.startsWith("03")){
+            alert("phone number must start with 03.");
+            return;
+        }
+      let choice = +prompt(
+    "Select Blood Group\n\n" +
+    "1. A+\n" +
+    "2. A-\n" +
+    "3. B+\n" +
+    "4. B-\n" +
+    "5. AB+\n" +
+    "6. AB-\n" +
+    "7. O+\n" +
+    "8. O-"
+);
+
+let bloodGroup;
+
+if(choice === 1){
+    bloodGroup = "A+";
+}else if(choice === 2){
+    bloodGroup = "A-";
+}else if(choice === 3){
+    bloodGroup = "B+";
+}else if(choice === 4){
+    bloodGroup = "B-";
+}else if(choice === 5){
+    bloodGroup = "AB+";
+}else if(choice === 6){
+    bloodGroup = "AB-";
+}else if(choice === 7){
+    bloodGroup = "O+";
+}else if(choice === 8){
+    bloodGroup = "O-";
+}else{
+    alert("Invalid choice.");
+    return;
+}
+        patientNames.push(name);
+        patientAges.push(age)
+        patientEmails.push(email);
+        patientPassword.push(password)
+        patientGenders.push(gender);
+        patientBloodGroups.push(bloodGroup);
+        patientPhones.push(phone)
+        alert("Registration Successful")
+        alert("Welcome " + name)
+    }
+
+    function patientLogin(){
+        let email = prompt("Enter your email");
+        if(email === null ){
+            alert("Invalid email");
+            return;
+        }
+        email = email.trim()
+        if(email === ""){
+            alert("Invalid email");
+            return;
+        }
+        if(!email.endsWith("@gmail.com") || !email.includes("@")){
+            alert("Email must contain @ or @gmail.com");
+            return;
+        }
+        let password = prompt("Enter your password");
+        if(password === null ){
+            alert("Invalid password");
+            return;
+        }
+        password = password.trim();
+        if(password === ""){
+            alert("Invalid password");
+            return;
+        }
+        if(password.length < 3){
+            alert("password must be of atlest 3 characters");
+            return;
+        }
+        let found = false;
+        for(let i = 0; i< patientEmails.length; i++){
+          if(patientEmails[i] === email && patientPassword[i] === password){
+            currentPatientIndex = i
+            found = true;
+            alert("Login Successful")
+            alert("Welcome " + patientNames[i])
+            return;
+          }
+    }
+    if(found === false){
+        alert("Invalid email or password")
+    }
+}
+
+
+
+function bookAppointment(){
+     let choice = +prompt("Choose a doctor\n\n" + 
+        "1. " + doctorNames[0] + " - " + doctorDepartments[0] + "\n" +
+         "2. " + doctorNames[1] + " - " + doctorDepartments[1] + "\n" +
+          "3. " + doctorNames[2] + " - " + doctorDepartments[2] + "\n" 
+     )
+     if(choice < 1 || choice > doctorNames.length){
+        alert("Invalid doctor selected")
+        return;
+     }
+     let doctorIndex = choice - 1;
+     let date = prompt("Enter the date");
+     if(date === null ){
+        alert("date is not valid");
+        return;
+     }
+     date = date.trim();
+     if(date === "" ){
+        alert("please enter a valid date");
+        return;
+     } let time = prompt("Enter the time");
+     if(time === null ){
+        alert("Invalid time");
+        return;
+     }
+     if(isNaN(time)){
+        alert("Invalid time");
+        return;
+     }
+     time = time.trim();
+     if(time === ""){
+        alert("Invalid time");
+        return;
+     }
+     let problem = prompt("Enter the problem")
+     if(problem === null ){
+        alert("Invalid problem");
+        return;
+     }
+     problem = problem.trim();
+     if(problem === ""){
+        alert("Invalid problem")
+        return;
+     }
+     appointmentPatientIndex.push(currentPatientIndex);
+     appointmentDepartment.push(doctorDepartments[doctorIndex]);
+     appointmentDoctor.push(doctorNames[doctorIndex]);
+     appointmentDate.push(date);
+     appointmentTime.push(time);
+     appointmentProblem.push(problem);
+     appointmentStatus.push("Pending")
+     alert("Appointment booked successfully")
+} 
+
+function viewMyAppointments(){
+    let found = false
+  for(let i = 0; i< appointmentPatientIndex.length; i++){
+    if(appointmentPatientIndex[i] === currentPatientIndex){
+     found = true
+    alert(" Department : " + appointmentDepartment[i] + "\n\n" +
+        " Doctor : " + appointmentDoctor[i] + "\n\n" +
+        " Date : " + appointmentDate[i] + "\n\n" + 
+        " Time : " + appointmentTime[i] + "\n\n" +
+        " Problem : " + appointmentProblem[i] + "\n\n" + 
+         " Status : " + appointmentStatus[i])
+    
+    
+
+    }
+
+  }
+  if(found === false){
+    alert("No appointments found")
+  }
+
+}  
+
+function viewProfile(){
+    alert("Name : " + patientNames[currentPatientIndex] + "\n\n" +
+        "Age : " + patientAges[currentPatientIndex] + "\n\n" + 
+        "Gender : " + patientGenders[currentPatientIndex] + "\n\n" + 
+        "Phone : " + patientPhones[currentPatientIndex]  + "\n\n" + 
+        "Email : " + patientEmails[currentPatientIndex] + "\n\n" + 
+        "Blood Group : " + patientBloodGroups[currentPatientIndex]
+
+    )
+}
+
+function patientMenu(){
+    while(true){
+        let choice = +prompt("Welcome " + patientNames[currentPatientIndex] + "\n\n" + 
+            "1. Book Appointment\n" + 
+            "2. View My appointments\n" + 
+            "3. View profile\n" + 
+            "4. Log out"
+        )
+        if(choice === 4){
+            currentPatientIndex = -1            
+            break;
+        }else if (choice === 1){
+            bookAppointment()
+        }else if (choice === 2){
+            viewMyAppointments()
+        }else if (choice === 3){
+            viewProfile()
+        }else {
+            alert("Invalid option")
+        }
+    }
+}
+function doctorLogin(){
+    let email = prompt("Enter your email");
+    if(email === null){
+        alert("Invalid email")
+        return;
+    }
+    email = email.trim();
+    if(email === ""){
+    alert("Invalid email ");
+    return;
+    }
+    if(!email.endsWith("@gmail.com") || !email.includes("@")){
+        alert("Email must contain @ or @gmail.com");
+        return;
+    }
+    let password = prompt("Enter your password");
+    if(password === null){
+        alert("Invalid password");
+        return;
+    }
+    password = password.trim();
+    if(password === ""){
+        alert("Invalid password");
+        return;
+    }
+    if(password.length < 3){
+        alert("Password must be atleast of 3 characters");
+        return;
+    }
+    let found = false ;
+    for(let i = 0 ; i< doctorEmails.length; i++){
+        if(doctorEmails[i] === email && doctorPasswords[i] === password){
+            found = true;
+            currentDoctorIndex = i
+            alert("Login Successfull") 
+            alert("Welcome " + doctorNames[i])
+            return;
+        }
+    }
+    if(found === false) {
+        alert("Invalid email or password")
+    }
+}
+
+function viewPendingAppointments(){
+    let found = false
+    for(let i = 0; i< appointmentDoctor.length; i++){
+         if(appointmentDoctor[i] === doctorNames[currentDoctorIndex] && appointmentStatus[i] === "Pending"){
+         found = true 
+         alert("Patient : " + patientNames[appointmentPatientIndex[i]] + 
+            "\nDoctor : " + appointmentDoctor[i] + 
+            "\nDate : " + appointmentDate[i] + 
+            "\nTime : " + appointmentTime[i] + 
+            "\nProblem : " + appointmentProblem[i] + 
+             "\nStatus : " + appointmentStatus[i])
+    }
+    }
+    if(found === false){
+        alert("No pending appointments")
+    }
+}
+function acceptAppointments(){
+    let found = false ;
+    for (let i = 0; i< appointmentDoctor.length; i++){
+        if(appointmentDoctor[i] === doctorNames[currentDoctorIndex] && appointmentStatus[i] === "Pending"){
+            found = true;
+            alert(
+                "Appointment Number: " + i + 
+                "\nPatient: " + patientNames[appointmentPatientIndex[i]] + 
+                "\nDate: " + appointmentDate[i] + 
+                "\nTime: " + appointmentTime[i]
+            );
+        }
+    }
+    if(found === false){
+        alert("No Pending appointments");
+        return; 
+    }
+    let appointmentNumber = +prompt("Enter appointment number to accept")
+    if(appointmentDoctor[appointmentNumber] === doctorNames[currentDoctorIndex] && 
+        appointmentStatus[appointmentNumber] === "Pending"
+    ){
+         appointmentStatus[appointmentNumber] = "Accepted";
+    alert("Appointment Accepted Successfully")
+
+    }else {
+        alert("Invalid appointment Number")
+    }
+   
+}
+
+function rejectAppointment(){
+    let found = false ;
+    for (let i = 0; i< appointmentDoctor.length; i++){
+        if(appointmentDoctor[i] === doctorNames[currentDoctorIndex] && appointmentStatus[i] === "Pending"){
+            found = true;
+            alert(
+                "Appointment Number: " + i + 
+                "\nPatient: " + patientNames[appointmentPatientIndex[i]] + 
+                "\nDate: " + appointmentDate[i] + 
+                "\nTime: " + appointmentTime[i]
+            );
+        }
+    }
+    if(found === false){
+        alert("No Pending appointments");
+        return; 
+    }
+    let appointmentNumber = +prompt("Enter appointment number to reject")
+    if(appointmentDoctor[appointmentNumber] === doctorNames[currentDoctorIndex] && 
+        appointmentStatus[appointmentNumber] === "Pending"
+    ){
+         appointmentStatus[appointmentNumber] = "Rejected";
+    alert("Appointmen Rejected Successfully")
+
+    }else {
+        alert("Invalid appointment Number")
+    }
+   
+}
+
+function doctorMenu(){
+
+    while(true){
+        let choice = +prompt("Doctor Menur\n" + 
+    "1. View Pending Appointments\n" + 
+    "2. Accept Appointments\n" + 
+    "3. Reject Appointments\n" + 
+     "4. logout"
+  )
+
+  if(choice === 4){
+    currentDoctorIndex = -1;
+    break;
+
+  }else if (choice === 1){
+    viewPendingAppointments()
+  }else if (choice === 2){
+    acceptAppointments()
+  }else if (choice === 3){
+    rejectAppointment()
+  }else {
+    alert("Invalid choice")
+  }
+    }
+
+}
+    while (true){
+        let choice = +prompt("Hospital Management System\n\n" + 
+            "1. patient Registration\n" +
+            "2. patient login\n" + 
+            "3. Doctor login\n" + 
+            "4. Exit"
+        );
+        if(choice === 4){
+            break;
+        }else if (choice === 1 ){
+            patientRegistration();
+        }else if(choice === 2){
+            patientLogin() 
+            if(currentPatientIndex !== -1){
+                patientMenu()
+            }
+             
+        }else if(choice === 3){
+            doctorLogin()
+            if(currentDoctorIndex !== -1){
+                doctorMenu()
+            }
+        }else {
+            alert("Invalid option")
+        }
+
+    }
+
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>
